@@ -131,11 +131,7 @@ function renderViewer() {
   }
   const d = weekData(state.week);
 
-  let head = `<div class="week-head"><h2><b>${state.week}.</b> HAFTANIN MALUM OLAYI</h2>`;
-  if (d && d.winner !== null && d.winner !== undefined && d.candidates[d.winner] && d.candidates[d.winner].title) {
-    head += `<div class="week-sub">Haftanın olayı: ${escapeHtml(d.candidates[d.winner].title)}</div>`;
-  }
-  head += `</div>`;
+  const head = `<div class="week-head"><h2><b>${state.week}.</b> HAFTANIN MALUM OLAYI</h2></div>`;
 
   if (!d || !Array.isArray(d.candidates) || d.candidates.length === 0) {
     els.weekPanel.innerHTML = head + `<p class="empty-note">Bu hafta için henüz görsel girilmemiş.</p>`;
@@ -164,9 +160,9 @@ function renderViewer() {
     const isWin = idx === d.winner;
     const src = `/api/olay/img/${encodeURIComponent(c.image)}`;
     const img = `<img src="${src}" alt="${escapeHtml(c.title || '')}">`;
-    const ribbon = isWin ? `<span class="ribbon"><b class="star">★</b>HAFTANIN OLAYI</span>` : '';
+    const badge = isWin ? `<span class="winner-logo"><img src="/logo-tile.png" alt="Haftanın Olayı"></span>` : '';
     const title = c.title ? escapeHtml(c.title) : '&nbsp;';
-    return `<div class="card${isWin ? ' winner' : ''}" data-img="${src}" data-title="${escapeHtml(c.title || '')}">${ribbon}<div class="card-img">${img}</div><div class="card-title">${title}</div></div>`;
+    return `<div class="card${isWin ? ' winner' : ''}" data-img="${src}" data-title="${escapeHtml(c.title || '')}"><div class="card-img">${img}${badge}</div><div class="card-title">${title}</div></div>`;
   }).join('');
 
   els.weekPanel.innerHTML = head + `<div class="candidate-grid">${grid}</div>`;
