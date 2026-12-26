@@ -12,8 +12,8 @@
   <meta property="og:image" content="/logo-tile.png">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/theme.css">
-  <link rel="stylesheet" href="/fufu.css">
+  <link rel="stylesheet" href="/theme.css?v=3">
+  <link rel="stylesheet" href="/fufu.css?v=3">
 </head>
 <body class="fufu-page">
   <header class="topbar">
@@ -119,6 +119,7 @@
     <span>MALUM FUFU</span>
     <span class="foot-dot">•</span>
     <span>HER EŞLEŞMEDE BİR İSİM ELENİR</span>
+    <span class="foot-ver">v3</span>
   </footer>
 
   <!-- TUR SONU / FİNAL GİRİŞİ (otomatik) -->
@@ -155,7 +156,24 @@
   <button class="stream-exit" id="streamExit" type="button">YAYIN MODU · ÇIKIŞ (ESC)</button>
 
   <div class="toast hidden" id="toast" role="status"></div>
+  <div class="js-error" id="jsError" hidden></div>
 
-  <script src="/fufu.js"></script>
+  <script>
+    window.addEventListener('error', function (event) {
+      var box = document.getElementById('jsError');
+      if (!box) return;
+      var target = event.target;
+      var msg = event.message || (target && target.src ? 'Dosya yüklenemedi: ' + target.src : 'Bilinmeyen hata');
+      box.hidden = false;
+      box.textContent = 'JS HATASI: ' + msg + (event.lineno ? ' (satır ' + event.lineno + ')' : '');
+    }, true);
+    window.addEventListener('unhandledrejection', function (event) {
+      var box = document.getElementById('jsError');
+      if (!box) return;
+      box.hidden = false;
+      box.textContent = 'JS HATASI: ' + (event.reason && event.reason.message ? event.reason.message : event.reason);
+    });
+  </script>
+  <script src="/fufu.js?v=3"></script>
 </body>
 </html>

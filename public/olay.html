@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Haftanın Malum Olayı — Gündem Arşivi</title>
+  <meta name="description" content="Malum Mecra gündem arşivi: her hafta 10 olay, biri haftanın malum olayı seçilir.">
+  <meta name="theme-color" content="#150e1f">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/theme.css?v=4">
+  <link rel="stylesheet" href="/olay.css?v=1">
+</head>
+<body class="olay-page">
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Malum Mecra ana sayfa">
+      <img class="brand-mark" src="/logo-tile.png" alt="Malum Mecra logosu" width="52" height="52">
+      <span class="brand-text">
+        <strong>MALUM MECRA</strong>
+        <small>GÜNDEM ARŞİVİ</small>
+      </span>
+    </a>
+    <nav class="top-actions">
+      <a class="btn btn-ghost btn-small" href="/">← OYUNLAR</a>
+      <button class="btn btn-yellow btn-small" id="adminBtn" type="button">🔒 ADMIN</button>
+    </nav>
+  </header>
+
+  <main class="olay">
+    <section class="hero">
+      <span class="kicker">2027 · 52 HAFTA · GÜNDEM ARŞİVİ</span>
+      <h1>HAFTANIN <span>MALUM OLAYI</span></h1>
+    </section>
+
+    <div class="layout">
+      <aside class="weeks">
+        <h2>HAFTALAR</h2>
+        <div class="week-list" id="weekList"></div>
+      </aside>
+
+      <section class="week-panel" id="weekPanel"></section>
+    </div>
+
+    <div class="socials">
+      <a class="social-link yt" href="https://www.youtube.com/@MalumMecra" target="_blank" rel="noopener">
+        <span class="ico">▶</span>
+        <span class="name"><b>YouTube</b><small>@MalumMecra</small></span>
+      </a>
+      <a class="social-link x" href="https://x.com/MalumMecra" target="_blank" rel="noopener">
+        <span class="ico">𝕏</span>
+        <span class="name"><b>X</b><small>@MalumMecra</small></span>
+      </a>
+      <a class="social-link ig" href="https://instagram.com/malummecra" target="_blank" rel="noopener">
+        <span class="ico">◎</span>
+        <span class="name"><b>Instagram</b><small>@malummecra</small></span>
+      </a>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <img class="foot-logo" src="/logo-tile.png" alt="">
+    <span>MALUM MECRA</span>
+    <span class="foot-dot">•</span>
+    <span>HAFTANIN MALUM OLAYI</span>
+  </footer>
+
+  <!-- Admin giriş -->
+  <div class="modal hidden" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="modal-panel">
+      <button class="modal-close" id="loginClose" type="button">✕</button>
+      <span class="kicker">ADMİN GİRİŞİ</span>
+      <h2 id="loginTitle">ŞİFRE</h2>
+      <input class="login-input" type="password" id="adminPass" placeholder="Admin şifresi" autocomplete="current-password">
+      <button class="btn btn-yellow btn-big" id="loginBtn" type="button">GİRİŞ YAP</button>
+      <p class="login-err hidden" id="loginErr">Şifre hatalı.</p>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status"></div>
+
+  <!-- Resim büyütme -->
+  <div class="lightbox hidden" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Kapat">✕</button>
+    <img id="lightboxImg" alt="">
+    <div class="lightbox-title" id="lightboxTitle"></div>
+  </div>
+
+  <script src="/olay.js?v=2"></script>
+</body>
+</html>
