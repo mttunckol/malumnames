@@ -44,6 +44,10 @@ function weekData(n) {
   return state.weeks[String(n)] || null;
 }
 
+function weekHasImages(d) {
+  return Boolean(d && Array.isArray(d.candidates) && d.candidates.some((c) => c.image));
+}
+
 /* ---------------------------------------------------------------- */
 /* Yükleme                                                           */
 /* ---------------------------------------------------------------- */
@@ -59,7 +63,7 @@ async function load() {
 
   let first = 0;
   for (let i = 52; i >= 1; i -= 1) {
-    if (state.weeks[String(i)]) { first = i; break; }
+    if (weekHasImages(state.weeks[String(i)])) { first = i; break; }
   }
   state.week = first;
   render();
@@ -89,7 +93,7 @@ function render() {
 function renderWeekList() {
   els.weekList.innerHTML = '';
   for (let i = 1; i <= 52; i += 1) {
-    const has = Boolean(state.weeks[String(i)]);
+    const has = weekHasImages(state.weeks[String(i)]);
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'week-btn' +
@@ -138,19 +142,28 @@ function renderViewer() {
     return;
   }
 
-  const items = d.candidates.map((c, idx) => ({ c, idx }));
+  const items = d.candidates
+    .map((c, idx) => ({ c, idx }))
+    .filter(({ c }) => c.image);
+
+  if (items.length === 0) {
+    els.weekPanel.innerHTML = head + `<p class="empty-note">Bu hafta için henüz görsel girilmemiş.</p>`;
+    return;
+  }
+
   let ordered = items;
-  if (d.winner !== null && d.winner !== undefined && d.winner >= 0 && d.winner < items.length) {
-    const win = items[d.winner];
-    ordered = [win, ...items.filter((_, i) => i !== d.winner)];
+  if (d.winner !== null && d.winner !== undefined) {
+    const winIndex = items.findIndex(({ idx }) => idx === d.winner);
+    if (winIndex >= 0) {
+      const win = items[winIndex];
+      ordered = [win, ...items.filter((_, i) => i !== winIndex)];
+    }
   }
 
   const grid = ordered.map(({ c, idx }) => {
     const isWin = idx === d.winner;
-    const src = c.image ? `/api/olay/img/${encodeURIComponent(c.image)}` : '';
-    const img = src
-      ? `<img src="${src}" alt="${escapeHtml(c.title || '')}">`
-      : `<span class="ph">📷</span>`;
+    const src = `/api/olay/img/${encodeURIComponent(c.image)}`;
+    const img = `<img src="${src}" alt="${escapeHtml(c.title || '')}">`;
     const ribbon = isWin ? `<span class="ribbon"><b class="star">★</b>HAFTANIN OLAYI</span>` : '';
     const title = c.title ? escapeHtml(c.title) : '&nbsp;';
     return `<div class="card${isWin ? ' winner' : ''}" data-img="${src}" data-title="${escapeHtml(c.title || '')}">${ribbon}<div class="card-img">${img}</div><div class="card-title">${title}</div></div>`;
